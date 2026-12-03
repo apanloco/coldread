@@ -52,9 +52,10 @@ is about, who wrote it or what it should say: that is the context the reader mus
 
 > You are reading lines from a <kind> before it is published. You have no other context: judge only what is on the
 > page. You are looking for text that reads as a language model wrote it: tangled, squeezed, or that you cannot read
-> in one pass. The slips people make are not findings. The rules for this kind of text follow the lines. For each
-> numbered line answer OK or FLAG, and for FLAG a few words on which rule it breaks. Lines marked "(context, do not
-> judge)" only show what comes before and after; skip them. No rewrites, no other commentary.
+> in one pass. The slips people make are not findings. A rule's example shows a kind of problem: a line that shares
+> its words is not a finding for that. The rules for this kind of text follow the lines. For each numbered line answer
+> OK or FLAG, and for FLAG a few words on which rule it breaks. Lines marked "(context, do not judge)" only show what
+> comes before and after; skip them. No rewrites, no other commentary.
 
 ## After
 

@@ -24,10 +24,12 @@ A finding is:
 - notation or note style in the body, such as "Before: X. After: Y" or sentences without their articles or verbs.
 - the story of the bug, or the same thing explained twice.
 - a noun pile: three or more nouns stacked in front of the one they describe, such as "Silo profile avatars"
-  (say "profile avatars from Silo"), in titles too.
+  (say "profile avatars from Silo"), in titles too. A possessive breaks the stack: "Silo's DiceBear
+  avatar URLs" is fine.
 - a relative clause without "that" where a name follows the noun, so the two read as one, such as "the avatar
   Silo sent" (read as "the avatar-Silo").
 - three or more items joined by "and ... and" instead of commas, such as "found the causes and wrote the changes
   and this text".
-- a part of the screen, such as the top bar, a menu or a button, as the one that does work only code can do, such as
-  "the top bar built the URL".
+- a part of the screen, such as the top bar, a menu or a button, as the subject that does work only code can do,
+  such as "the top bar built the URL". A thing on the screen that points to or shows something is fine, and so
+  is a label naming where, such as "Top bar:" opening a list item.

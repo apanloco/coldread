@@ -24,14 +24,17 @@ A finding is:
 - a test step that is not an action followed by what you see.
 - an instruction that starts with where or when instead of what to do, such as "In the menu, turn on X".
 - a key, button or setting as the one who acts, such as "Back always focused #".
-- a sentence about how the code works where the reader needs to know what changes for the user.
+- a PR that says how the code works but nowhere what the user sees. Naming the cause in code terms, such as the
+  function and the URL it builds, is fine once the user's side is said.
 - the story of how the bug was found, praise for the change, or the same fact said twice.
 - a detail, such as a model number, version or commit, that nothing else in the text needs.
 - a noun pile: three or more nouns stacked in front of the one they describe, such as "Silo profile avatars"
-  (say "profile avatars from Silo"), in titles too.
+  (say "profile avatars from Silo"), in titles too. A possessive breaks the stack: "Silo's DiceBear
+  avatar URLs" is fine.
 - a relative clause without "that" where a name follows the noun, so the two read as one, such as "the avatar
   Silo sent" (read as "the avatar-Silo").
 - three or more items joined by "and ... and" instead of commas, such as "found the causes and wrote the changes
   and this text".
-- a part of the screen, such as the top bar, a menu or a button, as the one that does work only code can do, such as
-  "the top bar built the URL".
+- a part of the screen, such as the top bar, a menu or a button, as the subject that does work only code can do,
+  such as "the top bar built the URL". A thing on the screen that points to or shows something is fine, and so
+  is a label naming where, such as "Top bar:" opening a list item.

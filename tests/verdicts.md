@@ -14,3 +14,9 @@ verdict here. Kind: pr, commit, code-comment.
 | commit | Use the avatar Silo sent with the profile, as the profile picker does. | FLAG | reads as "the avatar-Silo": keep "that"; put the comparison in parentheses |
 | commit | Treat a /svg path segment as SVG too. | OK | hard call, but one reading |
 | any | The avatars show, were empty circles. | FLAG | cannot be parsed: show what? who were? |
+| commit | The avatar in the top bar pointed to Jellyfin's /Users/{id}/Images/Primary, which Silo's own API doesn't have. | OK | the avatar, not the top bar, is the subject; a reader matched the top-bar example by its words |
+| commit | Use the avatar that Silo sent with the profile. | OK | a reader called "sent with the profile" vague |
+| code-comment | Silo's own API has no /Users/{id}/Images route. | OK | |
+| code-comment | A Silo profile's avatar came with the profile, recorded as the profile's picture (Silo has no Users route). | FLAG | came from where, recorded by whom, and what the parenthesis explains |
+| pr | (noun phrase) Silo's DiceBear avatar URLs | OK | not a noun pile: the possessive breaks the stack |
+| commit | tests/verdicts.md lists the sentences a person has judged, to check the rules against. | FLAG | dangling "to check ... against"; "a person has judged" is vague (who, judged how?) |
