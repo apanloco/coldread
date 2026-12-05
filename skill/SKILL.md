@@ -69,6 +69,7 @@ text, then run that command:
 python3 ~/.claude/skills/coldread/coldread.py stamp -- <the publish command>
 ```
 
-The hook in `coldread.py` blocks `gh pr create|edit|merge` and `git commit` in the listed repos without a stamp, and a
-changed text needs a new read. Code comments are not gated: they are read here, from the branch, before the PR is
+The hook in `coldread.py` blocks `gh pr create|edit|merge`, and `git push` from the listed repos, without a stamp; a
+push carries the messages of the commits no remote-tracking branch holds yet. A changed text needs a new read. Local
+commits are not gated: read when publishing, not while developing. Code comments are not gated: they are read here, from the branch, before the PR is
 opened. Never stamp a text that no reader has read.

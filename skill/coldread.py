@@ -10,9 +10,10 @@
 
 Coldread is for pull requests: their title and description, their commit messages and the comments they add to
 the code. Publishing means: gh pr create|edit|merge with a title or body, gh api on a pulls endpoint with a title
-or body field, and git commit|commit-tree with a message in a repo whose origin matches a line of
-~/.config/coldread/repos (a glob such as github.com/jellyfin/*). Code comments are not gated here: the skill reads
-them from the branch before the pull request is opened.
+or body field, and git push from a repo whose origin matches a line of ~/.config/coldread/repos (a glob such as
+github.com/jellyfin/*): the messages of the commits it sends that no remote-tracking branch holds yet. Local
+commits are not gated, so nothing is polished before it is published. Code comments are not gated here: the
+skill reads them from the branch before the pull request is opened.
 
 The stamp is the SHA-256 of the text, so a stamped text passes whatever command carries it, and any change to the
 text needs a new read.
@@ -130,8 +131,9 @@ def upstream(repo_dir):
     return any(fnmatch.fnmatch(url, p) for p in patterns)
 
 
-def git_text(args, cwd):
-    """The commit message a git command writes in an upstream repo, or None."""
+def git_texts(args, cwd):
+    """The commit messages a git push from an upstream repo publishes: those of the commits it sends that no
+    remote-tracking branch holds yet. A local commit publishes nothing, so it is never gated."""
     i, repo = 1, cwd
     while i < len(args) and args[i].startswith("-"):
         if args[i] == "-C" and i + 1 < len(args):
@@ -142,22 +144,28 @@ def git_text(args, cwd):
             i += 2
         else:
             i += 1
-    if i >= len(args) or args[i] not in ("commit", "commit-tree") or not upstream(repo):
-        return None
-    messages, j = [], i + 1
-    while j < len(args):
-        v, n = option(args, j, ["--message"], ["-m"])
-        if n:
-            messages.append(literal(v))
-            j += n
-            continue
-        v, n = option(args, j, ["--file"], ["-F"])
-        if n:
-            messages.append(read_file(v, repo))
-            j += n
-            continue
-        j += 1
-    return canonical(messages) or None
+    if i >= len(args) or args[i] != "push" or not upstream(repo):
+        return []
+    rest = [literal(a) for a in args[i + 1:]]
+    flags = [a for a in rest if a.startswith("-")]
+    if "--delete" in flags or "-d" in flags or "--tags" in flags:
+        return []
+    positional = [a for a in rest if not a.startswith("-")]
+    if "--all" in flags or "--mirror" in flags:
+        sources = ["--branches"]
+    else:
+        sources = [ref.lstrip("+").split(":", 1)[0] for ref in positional[1:]]
+        sources = [src for src in sources if src] or (["HEAD"] if len(positional) <= 1 else [])
+    if not sources:
+        return []
+    try:
+        log = subprocess.run(["git", "-C", repo, "log", "--format=%B%x00", *sources, "--not", "--remotes"],
+                             capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        raise Unreadable("cannot list the commits this push sends")
+    if log.returncode:
+        raise Unreadable(f"cannot list the commits this push sends: {log.stderr.strip()[:80]}")
+    return [m.strip() for m in log.stdout.split("\0") if m.strip()]
 
 
 def commands(command, cwd):
@@ -167,7 +175,7 @@ def commands(command, cwd):
         lex.whitespace_split = True
         tokens = list(lex)
     except ValueError:
-        if re.search(r"\bgh\s+(pr|api)\b|\bgit\b.*\bcommit", command):
+        if re.search(r"\bgh\s+(pr|api)\b|\bgit\b.*\bpush", command):
             raise Unreadable("the command line cannot be parsed; publish in a simple command of its own")
         return
     segment = []
@@ -192,9 +200,12 @@ def commands(command, cwd):
 def texts(command, cwd):
     out = []
     for args, where in commands(command, cwd):
-        text = gh_text(args, where) if os.path.basename(args[0]) == "gh" else git_text(args, where)
-        if text:
-            out.append(text)
+        if os.path.basename(args[0]) == "gh":
+            text = gh_text(args, where)
+            if text:
+                out.append(text)
+        else:
+            out.extend(git_texts(args, where))
     return out
 
 

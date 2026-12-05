@@ -5,8 +5,9 @@ model wrote it. Fresh agents that know nothing about the text read the PR's titl
 messages and the comments its commits add to the code, each against its own rules, and flag what breaks them. The
 writer reads what they meant into what they wrote; a reader with no context sees only what is on the page.
 
-A hook makes the read hard to skip: it blocks `gh pr create|edit|merge` with a title or body, and `git commit` in
-the repos you list, unless that exact text has been read. Code comments are not gated; the skill reads them from
+A hook makes the read hard to skip: it blocks `gh pr create|edit|merge` with a title or body, and `git push` from
+the repos you list (for the messages of the commits it sends), unless that exact text has been read. Local commits
+are not gated, so nothing is polished before it is published. Code comments are not gated; the skill reads them from
 the branch.
 
 ## Install
